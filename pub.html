@@ -3,39 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Publications - Xusheng Zhi</title>
-    <link rel="icon" type="image/png" href="https://github.com/hihi142/hihi142.github.io/raw/main/assets/icon.png">
-    <link rel="stylesheet" href="https://hihi142.github.io/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Xusheng Zhi's Home Page</title>
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="sidebar.js" defer></script>
 </head>
 <body>
     <header>
-        <div class="logo">Xusheng Zhi</div>
-        <nav>
-            <ul>
-                <li><a href="https://hihi142.github.io/about.html" class="nav-link">About</a></li>
-                <li><a href="https://hihi142.github.io/pub.html" class="nav-link active">Publications</a></li>
-                <li><a href="https://hihi142.github.io/teaching.html" class="nav-link">Teaching</a></li>
-            </ul>
+        <span class="logo">Xusheng Zhi</span>
+        <nav aria-label="Main">
+            <a href="about.html">About</a>
+            <a id="page-title" href="pub.html" aria-current="page">Publications</a>
+            <a href="teaching.html">Teaching</a>
         </nav>
     </header>
-    <div class="content active section-content">
-        <div id="sidebar"></div>
-        <div class="right-column">
-            <h4>Publications</h4>
-                <strong>Polynomial Bounds of CFLOBDDs against BDDs</strong><br>
-                <em><u>Xusheng Zhi</u>, <a href="https://pages.cs.wisc.edu/~reps/" target="_blank">Thomas Reps</a></em><br>
-                <i>ACM Transactions on Programming Languages and Systems (TOPLAS)</i>, 2025.  
-                DOI: <a href="https://dl.acm.org/doi/10.1145/3716313" target="_blank" rel="noopener noreferrer">10.1145/3716313</a>
-
-        </div>
+    <div class="content">
+        <aside id="sidebar" aria-label="Profile"></aside>
+        <main aria-labelledby="page-title">
+            <article>
+                <h2>Polynomial Bounds of CFLOBDDs against BDDs</h2>
+                <p><strong>Xusheng Zhi</strong> and <a href="https://pages.cs.wisc.edu/~reps/">Thomas Reps</a></p>
+                <p><em>ACM Transactions on Programming Languages and Systems</em> (TOPLAS), 2025.</p>
+                <p><a href="https://doi.org/10.1145/3716313">DOI 10.1145/3716313</a></p>
+            </article>
+        </main>
     </div>
-    <script>
-        fetch('https://raw.githubusercontent.com/Hihi142/Hihi142.github.io/refs/heads/main/sidebar.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('sidebar').innerHTML = data;
-            });
-    </script>
 </body>
 </html>

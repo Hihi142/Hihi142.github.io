@@ -1,258 +1,343 @@
-body, html {
-    margin: 0;
-    padding: 0;
-    scroll-behavior: smooth;
-    padding-top: 0px; /* Adjust this to the height of your fixed header */
+:root {
+    --navy: #102957;
+    --blue: #144dae;
+    --muted: #536178;
+    --line: #d9e1ec;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 4vw, 3rem) 4rem;
+    font: 1.125rem/1.55 Georgia, "Times New Roman", serif;
+    color: #202937;
+    background: #fff;
+}
+
+a, summary, .contact button {
+    color: var(--blue);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+}
+
+a:hover, summary:hover, .contact button:hover, .contact button[aria-expanded="true"] {
+    text-decoration: underline;
+}
+
+header, nav, .contact, .puzzle {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
 }
 
 header {
-    background: #fff;
-    color: #000F82;
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1000;
-    border-bottom: 3px solid #a1a1a1;
-    line-height: 50px;
-    height: 50px; /* Set the header height */
+    justify-content: space-between;
+    padding: 1.125rem 0;
+    border-bottom: 1px solid var(--line);
 }
 
-header .logo {
-    color: #000F82;
-    font-size: 36px;
+.logo, h1, h2 {
+    color: var(--navy);
     font-weight: bold;
-    margin-left: 20px;
-    float: left;
+    line-height: 1.25;
 }
 
-nav ul {
-    list-style: none;
-    padding: 0 20px;
-    margin: 0;
-    text-align: center;
-    float: right;
+.logo, h1 {
+    font-size: 2rem;
 }
 
-nav ul li {
-    display: inline;
-    margin: 0 10px;
+nav, .contact {
+    font: 500 1rem/1.5 var(--sans);
 }
 
-nav ul li a {
-    color: #000F82;
-    text-decoration: none;
-    font-size: 26px;
-    padding: 8px;
-    border-radius: 7px;
-    transition: background-color 0.4s, color 0.4s;
+nav {
+    gap: clamp(1rem, 3vw, 2rem);
 }
 
-nav ul li a.active, nav ul li a:hover {
-    background-color: #000F82;
-    color: #fff;
+nav a {
+    color: var(--muted);
+}
+
+nav a[aria-current], nav a:hover {
+    color: var(--blue);
+    text-decoration: underline 2px;
+    text-underline-offset: 0.55em;
 }
 
 .content {
-    display: none; /* Default: none */
-    padding: 20px;
-    margin-top: 20px; /* Space for fixed header */
-    min-height: calc(100vh - 200px); /* Viewport height minus header and own padding/margin */
+    display: grid;
+    grid-template-columns: minmax(13rem, 24%) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    margin-top: 2.75rem;
 }
 
-.content.active {
-    display: flex;
-    align-items: flex-start; /* 从顶部开始对齐 */
-    justify-content: center; /* 仍然水平居中内容 */
-    padding: 20px;
-    margin-top: 20px;
-    min-height: calc(100vh - 70px); /* 根据头部高度调整 */
+#sidebar {
+    text-align: center;
 }
 
-.section-content {
-    display: flex;
-    align-items: flex-start; /* 从顶部开始对齐 */
-    justify-content: center; /* 水平居中内容 */
-}
-
-.left-column {
-    display: flex;
-    flex-direction: column; /* Stack children vertically */
-    align-items: center; /* Center children horizontally */
-    margin-right: 20px; /* Space between columns */
-    margin-top: 80px; /* 添加上边距，与右栏对齐 */
-}
-
-.left-column img {
-    width: 300px;
+.portrait {
+    display: block;
+    width: 100%;
     height: auto;
     border-radius: 10px;
+    margin-bottom: 1rem;
 }
 
-.left-column .name {
-    font-size: 32px; /* Adjust as needed */
-    color: black;
-    margin-top: 10px; /* Space between image and name */
-}
-
-.social-links {
-    text-align: center;
-    margin-top: 10px;
-}
-
-.social-links a {
-    color: #000F82; /* Adjust the color to match your design */
-    margin: 0 5px;
-    font-size: 30px; /* Adjust the size as needed */
-}
-
-.social-links a:hover {
-    color: #001eff; /* Lighter blue for hover effect */
-}
-
-.right-column {
-    max-width: 1000px;
-    flex-grow: 1;
-    font-size: 22px;
-    margin-top: 60px; /* 确保右栏从相同高度开始 */
-}
-
-/* 链接样式 */
-.right-column a {
-    color: #0000cc; /* 深蓝色 */
-    text-decoration: none; /* 默认无下划线 */
-    transition: color 0.3s, text-decoration 0.3s; /* 平滑过渡效果 */
-}
-
-.right-column a:hover {
-    color: #3399ff; /* 鼠标悬停时变为浅蓝色 */
-    text-decoration: underline; /* 鼠标悬停时出现下划线 */
-}
-
-.section-content .right-column h3 {
-    color: #000F82; /* 黑色 */
-    margin-top: 0; /* 如果需要，调整上边距 */
-    margin-bottom: 10px; /* 提供一定的下边距 */
-    font-size: 24px; /* 字体大小，可根据需要调整 */
-}
-
-.section-content .right-column .description {
+.name {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.name span {
+    white-space: nowrap;
+    font-weight: normal;
+}
+
+.contact {
+    justify-content: center;
+    margin-top: 0.75rem;
+}
+
+.contact button {
+    border: 0;
+    padding: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+#email-rule {
+    margin-top: 0.625rem;
+    color: var(--muted);
+    font: 0.9375rem/1.5 var(--sans);
+}
+
+h1, h2, h3, p, ul {
+    margin: 0;
+}
+
+h2, h3 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+h1, h2 {
+    margin-bottom: 0.75rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+section {
+    margin-top: 1.875rem;
+}
+
+section > h2 {
+    padding-bottom: 0.375rem;
+    border-bottom: 1px solid var(--line);
+}
+
+h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+code {
+    font-size: 0.9em;
+}
+
+article + article {
+    margin-top: 1.25rem;
+}
+
+article p, details p {
+    margin-top: 0.375rem;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+li + li {
+    margin-top: 0.625rem;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.125rem 1rem;
+}
+
+.date {
+    font: 0.9375rem/1.5 var(--sans);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.puzzle {
+    align-items: flex-start;
     justify-content: space-between;
 }
 
-.section-content .right-column .education, 
-.section-content .right-column .experience {
-    flex: 1; /* 让两栏平分空间 */
-    margin-right: 10px; /* 为左栏添加右边距，可以根据需要调整 */
-    padding: 10px;
+.puzzle details p {
+    padding-left: 1.125rem;
+    margin-bottom: 0.75rem;
 }
 
-.section-content .right-column .experience {
-    margin-right: 0; /* 最右侧的栏不需要右边距 */
+.avatar-thumbnail {
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: zoom-in;
 }
 
-/* 增加教育和经历标题的字号 */
-.right-column h4, .section-content .right-column h4 {
-    color: #000000; /* 黑色 */
-    margin-top: 5px; /* 如果需要，调整上边距 */
-    margin-bottom: 10px; /* 提供一定的下边距 */
-    font-size: 32px; /* 字体大小，可根据需要调整 */
+.avatar-thumbnail img, #avatar-preview object, #avatar-preview img {
+    display: block;
+    border-radius: 8px;
+    height: auto;
 }
 
-/* 调整内容的样式，包括标题和详情 */
-.section-content .right-column .education li, 
-.section-content .right-column .experience li {
-    margin-bottom: 10px; /* 每项内容之间的间距 */
-    display: flex; /* 将列表项调整为 flex 布局 */
-    justify-content: space-between; /* 使项目名称和描述在一行 */
+body:has(#avatar-preview[open]) {
+    overflow: hidden;
+}
+
+#avatar-preview {
+    width: min(48rem, 92vw, calc(100dvh - 6rem));
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+#avatar-preview::backdrop {
+    background: rgb(8 16 32 / 82%);
+}
+
+#avatar-preview object, #avatar-preview img {
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+#avatar-preview form {
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
 }
 
-.section-content .right-column .education li span, 
-.section-content .right-column .experience li span {
-    display: inline-block; /* 使项目名称和描述在一行 */
-    color: #9a9a9a; /* 较淡的颜色，区分信息层次 */
-    margin-left: 10px; /* 为间距增加一些外边距 */
-    margin-right: 20px; /* 在名称和时间之间提供一些空间 */
-    flex-grow: 1;
+#avatar-preview a, #avatar-preview button {
+    border-radius: 1.375rem;
+    background: #fff;
+    color: var(--navy);
 }
 
-
-
-
-.right-column ul {
-    list-style-type: none; /* 去掉默认的列表样式 */
-    padding: 0; /* 去掉内边距 */
-    margin: 0; /* 去掉外边距 */
+#avatar-preview a {
+    padding: 0.625rem 1rem;
+    font: 500 1rem/1.5 var(--sans);
 }
 
-.right-column li {
-    display: flex;
-    justify-content: space-between; /* 使项目名称和描述在一行 */
-    margin-bottom: 10px; /* 为列表项增加底部外边距 */
-    text-align: left;
+#avatar-preview button {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    font: 2rem/1 var(--sans);
+    cursor: pointer;
 }
 
-.right-column li strong {
-    margin-right: 20px; /* 在名称和时间之间提供一些空间 */
+#avatar-preview a:hover, #avatar-preview button:hover {
+    color: #fff;
+    background: var(--blue);
 }
 
-.right-column li span {
-    white-space: nowrap; /* 防止时间换行 */
-    color: #9a9a9a;
+summary {
+    cursor: pointer;
+    margin-top: 0.375rem;
+    font: 0.9375rem/1.5 var(--sans);
 }
 
+@media (max-width: 48rem) {
+    .content {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 1.5rem;
+        gap: 1.5rem;
+    }
 
-.teaching-item {
-    display: flex;
-    justify-content: space-between; /* 左右两端对齐 */
-    align-items: flex-start;        /* 顶部对齐 */
-    margin-top: 24px;   /* 和上面分一点间距，可调整 */
+    #sidebar {
+        display: flex;
+        text-align: left;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .portrait {
+        width: clamp(5.25rem, 27vw, 8rem);
+        margin: 0;
+    }
+
+    .contact {
+        justify-content: flex-start;
+        margin-top: 0.5rem;
+    }
 }
 
-.teaching-info {
-    text-align: left;  /* 保持左对齐 */
-}
+@media (max-width: 36rem) {
+    body {
+        font-size: 1.0625rem;
+    }
 
-.teaching-date {
-    text-align: right; /* 保持右对齐 */
-}
+    header {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
 
-.teaching-detail {
-    margin-top: 4px;   /* 和上面分一点间距，可调整 */
-    text-align: left;  /* 独占一行，左对齐 */
-}
+    nav {
+        width: 100%;
+        justify-content: space-between;
+    }
 
+    .logo, h1 {
+        font-size: 1.75rem;
+    }
 
+    .name {
+        font-size: clamp(1.0625rem, 5.25vw, 1.1875rem);
+    }
 
-.research-item {
-    display: flex;
-    justify-content: space-between; /* 在主轴上均匀分配空白 */
-    align-items: flex-start; /* 垂直对齐顶部 */
-}
+    .row {
+        grid-template-columns: 1fr;
+    }
 
-.research-topic {
-    margin-bottom: 15px; /* 为研究项目添加行距 */
-}
+    .puzzle {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0 0.875rem;
+    }
 
-.research-info {
-    text-align: left; /* 左对齐 */
-}
+    .puzzle > div {
+        display: contents;
+    }
 
-.research-date {
-    text-align: right; /* 右对齐 */
-}
+    .puzzle details {
+        grid-column: 1 / -1;
+    }
 
-.award-item {
-    display: flex;
-    justify-content: space-between; /* 在主轴上均匀分配空白 */
-    align-items: flex-start; /* 垂直对齐顶部 */
-}
+    .avatar-thumbnail {
+        grid-area: 1 / 2;
+    }
 
-.award-info {
-    text-align: left; /* 左对齐 */
-}
-
-.award-date {
-    text-align: right; /* 右对齐 */
+    .avatar-thumbnail img {
+        width: 4.5rem;
+    }
 }

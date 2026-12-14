@@ -3,90 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Xusheng Zhi</title>
-    <link rel="icon" type="image/png" href="https://github.com/hihi142/hihi142.github.io/raw/main/assets/icon.png">
-    <link rel="stylesheet" href="https://hihi142.github.io/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Xusheng Zhi's Home Page</title>
+    <meta name="description" content="Xusheng Zhi is a Ph.D. student at UW–Madison interested in formal specification and verification.">
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="sidebar.js" defer></script>
 </head>
 <body>
     <header>
-        <div class="logo">Xusheng Zhi</div>
-        <nav>
-            <ul>
-                <li><a href="https://hihi142.github.io/about.html" class="nav-link active">About</a></li>
-                <li><a href="https://hihi142.github.io/pub.html" class="nav-link">Publications</a></li>
-                <li><a href="https://hihi142.github.io/teaching.html" class="nav-link">Teaching</a></li>
-            </ul>
+        <span class="logo">Xusheng Zhi</span>
+        <nav aria-label="Main">
+            <a href="about.html" aria-current="page">About</a>
+            <a href="pub.html">Publications</a>
+            <a href="teaching.html">Teaching</a>
         </nav>
     </header>
-    <div class="content active">
-        <!-- 左侧内容将通过 JavaScript 加载 -->
-        <div id="sidebar"></div>
-        <div class="right-column">
-            <h4>Welcome to My Home Page!</h4>
-            <p>I am Xusheng Zhi (<strong>旭生 智</strong>, pronunciation ≈ <em>shuu-shung gee</em>). I'm a first-year Ph.D. student at University of Wisconsin-Madison. I have a broad interest in programming languages, especially program verification.</p>
+    <div class="content">
+        <aside id="sidebar" aria-label="Profile"></aside>
+        <main>
+            <h1>About me</h1>
             <p>
-            Outside of research, I enjoy small games, like card and board games. As a playful example, <a href="https://raw.githubusercontent.com/Hihi142/Hihi142.github.io/main/assets/avatar.png" target="_blank">my Github avatar</a> is designed like a little puzzle: the letters "Z", "X", and "S" are the initials of my Chinese name, and the 7 × 9 = 63 dots together form a perfect binary tree, with the central dot serving as the root.
+                I’m a second-year Ph.D. student in Computer Sciences at the University of
+                Wisconsin–Madison, advised by <a href="https://muraliadithya.github.io/">Prof. Adithya Murali</a>.
+                I’m broadly interested in formal specification and verification.
             </p>
-            <p>Feel free to reach out if you’d like to discuss research or ideas!</p>
-            <h4>Education</h4>
-            <ul>
-                <li>
-                    <strong>Ph.D. in Computer Science</strong>
-                    <span>University of Wisconsin-Madison, 2025 - present</span>
-                </li>
-                <li>
-                    <strong>B.S. in Computer Science</strong>
-                    <span>Peking University, 2021 - 2025</span>
-                </li>
-            </ul>
-            <!-- <h4>Experiences</h4>
 
-            <div class="research-item">
-                <div class="research-info">
-                    <strong>Undergraduate Student Intern</strong>, <em>University of Wisconsin-Madison</em>
-                </div>
-                <span class="research-date">
-                    Jan 2024 -- Jul 2024, Madison, WI, US
-                </span>
-            </div>
-            <div class="research-topic">
-                Topics: Context-Free Language Ordered Binary Decision Diagrams, advised by <a href="https://pages.cs.wisc.edu/~reps/" target="_blank">Prof. Thomas Reps</a>.
-            </div>
-            
-            <div class="research-item">
-                <div class="research-info">
-                    <strong>Undergraduate Research Assistant</strong>, <em>Peking University</em>
-                </div>
-                <span class="research-date">
-                    Aug 2024 -- Present, Beijing, China
-                </span>
-            </div>
-            <div class="research-topic">
-                Topics: Language Tools for Program Verification, advised by <a href="https://zhenjiang888.github.io/" target="_blank">Prof. Zhenjiang Hu</a> and <a href="https://stonebuddha.github.io/" target="_blank">Prof. Di Wang</a>.
-            </div> -->
-            
-            <h4>Selected Awards</h4>
-            <ul>
-                <li>
-                    <strong>First Prize for Problem Creation of PKUCPC</strong>
-                    <span class="award-date">2023</span>
-                </li>
+            <section>
+                <h2>Research projects</h2>
+                <article>
+                    <div class="row">
+                        <h3>Specifying and Verifying the Linux Dynamic Linker</h3>
+                        <span class="date">Submitted to OSDI'27</span>
+                    </div>
+                    <p>
+                        We study how to formally specify and verify the Linux dynamic linker.
+                        The key challenge lies in developing a precise specification, since the de facto
+                        standard is largely defined by the complex and often undocumented behavior of GNU <code>ld.so</code>.
+                    </p>
+                </article>
+                <article>
+                    <div class="row">
+                        <h3>Verifying Go’s <code>slices.SortFunc</code> in Perennial</h3>
+                        <time class="date" datetime="2026-02">Feb 2026</time>
+                    </div>
+                    <p>
+                        I verified the pattern-defeating quicksort implementation in Go’s standard library.
+                        The proof spans about 3,000 lines of Coq and is now part of
+                        <a href="https://github.com/mit-pdos/perennial/pull/533">Perennial (merged PR #533)</a>.
+                    </p>
+                </article>
+            </section>
 
-                <li>
-                    <strong>Silver Medal of National Olympiad in Informatics (NOI)</strong> 
-                    <span class="award-date">2020</span>
-                </li>
-            </ul>
-        </div>
+            <section>
+                <h2>Education</h2>
+                <ul>
+                    <li class="row">
+                        <div><strong>Ph.D. in Computer Sciences</strong><br>University of Wisconsin–Madison</div>
+                        <span class="date">Aug 2025 – present</span>
+                    </li>
+                    <li class="row">
+                        <div><strong>B.Sc. in Computer Science and Technology</strong><br>Peking University</div>
+                        <span class="date">Sep 2021 – Jul 2025</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Selected awards</h2>
+                <ul>
+                    <li class="row">
+                        <span>First Prize, Problem Creation, PKUCPC</span>
+                        <time class="date" datetime="2023">2023</time>
+                    </li>
+                    <li class="row">
+                        <span>Silver Medal, National Olympiad in Informatics (NOI)</span>
+                        <time class="date" datetime="2020">2020</time>
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Outside research</h2>
+                <div class="puzzle">
+                    <div>
+                        <p>This is my avatar (GitHub and other social media). Can you see something interesting?</p>
+                        <details>
+                            <summary>“ZXS”</summary>
+                            <p>The yellow lines form the letters Z, X, and S—one initial for each character in my Chinese name.</p>
+                        </details>
+                        <details>
+                            <summary>Lambda</summary>
+                            <p>The large λ stands for my interest in programming languages.</p>
+                        </details>
+                        <details>
+                            <summary>Perfect binary tree</summary>
+                            <p>The center dot is the root. Count the dots at each level and you’ll get 1, 2, 4, 8, 16, and 32. Together they fill the 7 × 9 grid of 63 dots.</p>
+                        </details>
+                    </div>
+                    <button type="button" class="avatar-thumbnail" aria-haspopup="dialog" aria-controls="avatar-preview" aria-label="Enlarge GitHub avatar">
+                        <img src="assets/icon.png" alt="" width="96" height="96" loading="lazy">
+                    </button>
+                </div>
+                <dialog id="avatar-preview" aria-label="GitHub avatar">
+                    <form method="dialog">
+                        <a href="assets/icon.pdf" target="_blank" rel="noopener">Open PDF</a>
+                        <button aria-label="Close image" autofocus>×</button>
+                    </form>
+                    <object data="assets/icon.pdf#toolbar=0&amp;view=Fit" type="application/pdf" aria-label="A grid of connected dots with the letters Z, X and S in yellow over a turquoise λ.">
+                        <img src="assets/avatar.png" alt="A grid of connected dots with the letters Z, X and S in yellow over a turquoise λ." width="1536" height="1536" loading="lazy">
+                    </object>
+                </dialog>
+            </section>
+        </main>
     </div>
     <script>
-        // 加载左侧内容
-        fetch('https://raw.githubusercontent.com/Hihi142/Hihi142.github.io/refs/heads/main/sidebar.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('sidebar').innerHTML = data;
-            });
+        const avatarPreview = document.getElementById("avatar-preview");
+        document.querySelector(".avatar-thumbnail").addEventListener("click", () => avatarPreview.showModal());
+        avatarPreview.addEventListener("click", event => {
+            if (event.target === avatarPreview) avatarPreview.close();
+        });
     </script>
 </body>
 </html>

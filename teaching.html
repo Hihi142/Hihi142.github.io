@@ -3,60 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teaching - Xusheng Zhi</title>
-    <link rel="icon" type="image/png" href="https://github.com/hihi142/hihi142.github.io/raw/main/assets/icon.png">
-    <link rel="stylesheet" href="https://hihi142.github.io/styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Xusheng Zhi's Home Page</title>
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="sidebar.js" defer></script>
 </head>
 <body>
     <header>
-        <div class="logo">Xusheng Zhi</div>
-        <nav>
-            <ul>
-                <li><a href="https://hihi142.github.io/about.html" class="nav-link">About</a></li>
-                <li><a href="https://hihi142.github.io/pub.html" class="nav-link">Publications</a></li>
-                <li><a href="https://hihi142.github.io/teaching.html" class="nav-link active">Teaching</a></li>
-            </ul>
+        <span class="logo">Xusheng Zhi</span>
+        <nav aria-label="Main">
+            <a href="about.html">About</a>
+            <a href="pub.html">Publications</a>
+            <a id="page-title" href="teaching.html" aria-current="page">Teaching</a>
         </nav>
     </header>
-    <div class="content active section-content">
-        <div id="sidebar"></div>
-        <div class="right-column">
-            <h4>Teaching</h4>
+    <div class="content">
+        <aside id="sidebar" aria-label="Profile"></aside>
+        <main aria-labelledby="page-title">
+            <p>I’ve been a teaching assistant for the following courses.</p>
 
-            <div class="teaching-item">
-                <div class="teaching-info">
-                    Teaching Assistant, <em>Software Analysis</em>
-                </div>
-                <div class="teaching-date">
-                    24-Fall, Peking University
-                </div>
-            </div>
-            <div class="teaching-detail">
-                Instructor: <a href="https://xiongyingfei.github.io/" target="_blank">Yingfei Xiong</a>; 
-                Homepage: <a href="https://xiongyingfei.github.io/SA_new/2024/" target="_blank">https://xiongyingfei.github.io/SA_new/2024/</a>
-            </div>
+            <section>
+                <h2>University of Wisconsin–Madison</h2>
+                <article>
+                    <div class="row">
+                        <h3>CS 536 · Programming Languages and Compilers</h3>
+                        <span class="date">Spring 2026</span>
+                    </div>
+                    <p>Instructor: <a href="https://pages.cs.wisc.edu/~charlesyuan/">Charles Yuan</a></p>
+                </article>
+                <article>
+                    <div class="row">
+                        <h3>CS 400 · Programming III</h3>
+                        <span class="date">Fall 2025</span>
+                    </div>
+                    <p>
+                        Instructors: <a href="https://www.cs.wisc.edu/staff/heimerl-florian/">Florian Heimerl</a>,
+                        Ashley Samuelson, and <a href="https://pages.cs.wisc.edu/~yw/">Young Wu</a>
+                    </p>
+                </article>
+            </section>
 
-            <div class="teaching-item">
-                <div class="teaching-info">
-                    Teaching Assistant, <em>CS400-Programming III</em>
-                </div>
-                <div class="teaching-date">
-                    25-Fall, University of Wisconsin-Madison
-                </div>
-            </div>
-            <div class="teaching-detail">
-                Instructors: <a href="https://www.cs.wisc.edu/staff/heimerl-florian/" target="_blank">Florian Heimerl</a>, Ashley Samuelson, and <a href="https://pages.cs.wisc.edu/~yw/" target="_blank">Young Wu</a>.
-            </div>
-
-        </div>
+            <section>
+                <h2>Peking University</h2>
+                <article>
+                    <div class="row">
+                        <h3><a href="https://xiongyingfei.github.io/SA_new/2024/">Software Analysis</a></h3>
+                        <span class="date">Fall 2024</span>
+                    </div>
+                    <p>Instructor: <a href="https://xiongyingfei.github.io/">Yingfei Xiong</a></p>
+                </article>
+            </section>
+        </main>
     </div>
-    <script>
-        fetch('https://raw.githubusercontent.com/Hihi142/Hihi142.github.io/refs/heads/main/sidebar.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('sidebar').innerHTML = data;
-            });
-    </script>
 </body>
 </html>
